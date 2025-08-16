@@ -1,0 +1,15 @@
+<div class="p-4">
+  <h2 class="text-xl font-semibold mb-3">👥 Liste des employés</h2>
+  <table class="min-w-full bg-white rounded shadow">
+    <thead class="bg-gray-100">
+      <tr><th>Nom</th><th>Email</th><th>Rôle</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let emp of employes">
+        <td>{{ emp.nom }}</td>
+        <td>{{ emp.email }}</td>
+        <td>{{ emp.role }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

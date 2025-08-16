@@ -1,0 +1,35 @@
+<div class="inscription-form">
+  <h2>Créer un compte</h2>
+
+  <form (ngSubmit)="onSubmit()">
+    <div>
+      <label>Nom :</label>
+      <input type="text" [(ngModel)]="nom" name="nom" required />
+    </div>
+
+    <div>
+      <label>Email :</label>
+      <input type="email" [(ngModel)]="email" name="email" required />
+    </div>
+
+    <div>
+      <label>Mot de passe :</label>
+      <input type="password" [(ngModel)]="password" name="password" required />
+    </div>
+
+    <div>
+      <label>Confirmer le mot de passe :</label>
+      <input type="password" [(ngModel)]="confirmPassword" name="confirmPassword" required />
+    </div>
+
+    <button type="submit">S'inscrire</button>
+
+    <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+    <p *ngIf="successMessage" class="success">{{ successMessage }}</p>
+  </form>
+
+  <p class="mt-4">
+    Déjà un compte ?
+    <a routerLink="/login" class="text-blue-600 hover:underline">se connecter</a>
+  </p>
+</div>

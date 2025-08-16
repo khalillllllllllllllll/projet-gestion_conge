@@ -1,0 +1,15 @@
+<div class="container">
+  <h2>Gestion des Types de Congé</h2>
+
+  <div class="form-group">
+    <input [(ngModel)]="nouveauType.nom" placeholder="Nouveau type de congé" class="input" />
+    <button (click)="ajouterType()" class="btn">Ajouter</button>
+  </div>
+
+  <ul>
+    <li *ngFor="let type of typesConge">
+      {{ type.nom }}
+      <button (click)="supprimerType(type.id!)" class="btn-delete">Supprimer</button>
+    </li>
+  </ul>
+</div>

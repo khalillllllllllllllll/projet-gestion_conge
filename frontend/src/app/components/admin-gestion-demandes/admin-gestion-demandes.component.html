@@ -1,0 +1,30 @@
+<div class="admin-demandes-container">
+  <h2>📝 Gestion des demandes de congé</h2>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Employé</th>
+        <th>Type de congé</th>
+        <th>Date début</th>
+        <th>Date fin</th>
+        <th>Statut</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+  <tr *ngFor="let demande of demandes">
+    <td>{{ demande.idEmployer }}</td>
+    <td>{{ demande.type }}</td>
+    <td>{{ demande.dateDebut | date:'dd/MM/yyyy' }}</td>
+    <td>{{ demande.dateFin | date:'dd/MM/yyyy' }}</td>
+    <td>{{ demande.statut }}</td>
+    <td>
+      <button (click)="validerDemande(demande)" [disabled]="demande.statut !== 'EN_ATTENTE'">✅ Valider</button>
+      <button (click)="refuserDemande(demande)" [disabled]="demande.statut !== 'EN_ATTENTE'">❌ Refuser</button>
+    </td>
+  </tr>
+</tbody>
+
+  </table>
+</div>

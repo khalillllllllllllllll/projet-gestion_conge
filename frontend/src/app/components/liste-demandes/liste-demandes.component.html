@@ -1,0 +1,31 @@
+<div class="liste-demandes">
+  <h2>📋 Liste des demandes</h2>
+
+  <table *ngIf="conges.length > 0; else aucun" class="table">
+    <thead>
+      <tr>
+        <th>id employe</th>
+        <th>Type</th>
+        <th>Début</th>
+        <th>Fin</th>
+        <th>Motif</th>
+        <th>Statut</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of conges">
+        <td>{{ c.idEmployer}}</td>
+        <td>{{ c.type }}</td>
+        <td>{{ c.dateDebut }}</td>
+        <td>{{ c.dateFin }}</td>
+        <td>{{ c.motif }}</td>
+        <td>{{ c.statut || '⏳ En attente' }}</td>
+        
+      </tr>
+    </tbody>
+  </table>
+
+  <ng-template #aucun>
+    <p>Aucune demande trouvée.</p>
+  </ng-template>
+</div>

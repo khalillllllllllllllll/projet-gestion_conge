@@ -1,0 +1,17 @@
+<div class="p-6 bg-white shadow-md rounded-xl max-w-6xl mx-auto mt-8">
+  <h2 class="text-2xl font-bold mb-6 text-gray-800">📅 Calendrier des Congés</h2>
+
+  <div class="flex flex-col md:flex-row gap-4 mb-6">
+    <select class="p-2 border rounded">
+      <option disabled selected>Utilisateur</option>
+      <option *ngFor="let user of users">{{ user }}</option>
+    </select>
+
+    <select class="p-2 border rounded">
+      <option disabled selected>Type de congé</option>
+      <option *ngFor="let type of typesConge">{{ type }}</option>
+    </select>
+  </div>
+
+  <full-calendar [options]="calendarOptions"></full-calendar>
+</div>

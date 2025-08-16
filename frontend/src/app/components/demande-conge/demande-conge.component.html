@@ -1,0 +1,41 @@
+<div class="demande-conge-form">
+  <h2>📄 Demande de congé</h2>
+
+  <form (ngSubmit)="onSubmit()" #congeForm="ngForm"  enctype="multipart/form-data" >
+    <div class="form-group">
+      <label for="id">id employe :</label>
+      <input type="number" id="number" name="number" [(ngModel)]="demande.idEmployer" required />
+    </div>
+    <div class="form-group">
+      <label for="type">Type de congé :</label>
+      <select id="type" name="type" [(ngModel)]="demande.type" required>
+        <option value="">-- Choisir --</option>
+        <option value="Annuel">Annuel</option>
+        <option value="Maladie">Maladie</option>
+        <option value="Urgence">Urgence</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="dateDebut">Date de début :</label>
+      <input type="date" id="dateDebut" name="dateDebut" [(ngModel)]="demande.dateDebut" required />
+    </div>
+
+    <div class="form-group">
+      <label for="dateFin">Date de fin :</label>
+      <input type="date" id="dateFin" name="dateFin" [(ngModel)]="demande.dateFin" required />
+    </div>
+
+    <div class="form-group">
+      <label for="motif">Motif :</label>
+      <textarea id="motif" name="motif" rows="3" [(ngModel)]="demande.motif" required></textarea>
+    </div>
+     <div class="mb-3">
+    <label for="file" class="form-label">Justificatif (optionnel)</label>
+    <input type="file" id="file" (change)="onFileSelected($event)" class="form-control" />
+    </div>
+
+    <button type="submit" [disabled]="!congeForm.form.valid">Envoyer</button>
+   <p *ngIf="message" class="success-message">{{ message }}</p>
+  </form>
+</div>

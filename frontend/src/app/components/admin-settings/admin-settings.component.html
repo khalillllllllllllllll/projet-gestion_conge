@@ -1,0 +1,36 @@
+<div class="settings-container">
+  <h2 class="settings-title">⚙️ Paramètres des Congés</h2>
+
+  <div class="add-section">
+    <h3 class="section-title">➕ Ajouter un type de congé</h3>
+    <div class="input-group">
+      <input class="input-field" [(ngModel)]="newType" placeholder="Type de congé" />
+      <input class="input-field days-input" type="number" [(ngModel)]="newJours" placeholder="Jours/an" />
+      <button class="add-button" (click)="ajouterType()">Ajouter</button>
+    </div>
+  </div>
+
+  <div>
+    <h3 class="section-title">📋 Types existants</h3>
+    <table class="types-table">
+      <thead class="table-header">
+        <tr>
+          <th>Type</th>
+          <th>Jours max/an</th>
+          <th class="actions-cell">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let type of typesConge" class="table-row">
+          <td>{{ type }}</td>
+          <td>{{ joursParAn[type] }}</td>
+          <td class="actions-cell">
+            <button class="delete-button" (click)="supprimerType(type)">
+              <span>🗑</span> Supprimer
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
